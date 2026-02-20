@@ -220,20 +220,17 @@
                 button.addEventListener('click', () => {
                     const target = button.getAttribute('data-target');
 
-                    // Resetar estados
                     infoButtons.forEach(btn => btn.classList.remove('active'));
                     infoPanels.forEach(panel => {
                         panel.classList.remove('active');
                         panel.style.display = 'none'; 
                     });
 
-                    // Ativar atual
                     button.classList.add('active');
                     const activePanel = document.getElementById(target);
                     activePanel.classList.add('active');
                     activePanel.style.display = 'block';
 
-                    // Animação de entrada
                     anime({
                         targets: activePanel,
                         opacity: [0, 1],
@@ -244,7 +241,6 @@
                 });
             });
 
-            // --- LÓGICA DAS SUB-ABAS (WIFI) ---
             const subButtons = document.querySelectorAll('.sub-btn');
             const subPanels = document.querySelectorAll('.sub-panel');
 
@@ -252,18 +248,15 @@
                 subBtn.addEventListener('click', () => {
                     const subTarget = subBtn.getAttribute('data-sub');
 
-                    // Esconde sub-painéis ativos
                     subPanels.forEach(sub => {
                         sub.classList.remove('active');
                         sub.style.display = 'none';
                     });
 
-                    // Mostra o sub-painel escolhido
                     const activeSub = document.getElementById(subTarget);
                     activeSub.classList.add('active');
                     activeSub.style.display = 'block';
 
-                    // Animação suave para o tutorial
                     anime({
                         targets: activeSub,
                         opacity: [0, 1],
