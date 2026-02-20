@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Pau Dos Ferros</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/campuspdf.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+    <iframe id="loader-frame" src="loadscreen.html"></iframe>
+    
+    <header>
+        <div class="head-left">
+            <a href="../index.html#hero-canvas-containe">
+                <img src="../img/ufersaorientalogo.png" alt="head-logo">
+            </a>
+        </div>
+        <nav class="head-right">
+            <ul>
+                <li><a href="../index.html#hero-canvas-container">Início</a></li>
+                <li><a href="../index.html#about-sec">Sobre</a></li>
+                <li><a href="../index.html#explore">Explorar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <img src="../img/ufersamap2.png" class="hero-bg">
+
+            <div class="hero-content">
+                <h1>Campus Pau dos Ferros</h1>
+                <p>Onde o semiárido encontra o futuro digital. O centro de excelência em TI e Arquitetura.</p>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h2>Informações Gerais</h2>
+
+            <div class="info-nav">
+                <button class="info-btn active" data-target="cursos">Cursos</button>
+                <button class="info-btn" data-target="mapa">Mapa</button>
+                <button class="info-btn" data-target="wifi">Wi-Fi</button>
+                <button class="info-btn" data-target="contatos">Contatos</button>
+            </div>
+
+            <div class="info-display" data-aos="zoom-in" data-aos-duration="2000">
+                <div id="cursos" class="info-panel active">
+                    <div class="courses-grid">
+                        <a href="https://engsoftwarepaudosferros.ufersa.edu.br/fluxograma-de-estrutura-curricular/" target="_blank" rel="noopener" class="course-card">
+                            <i class="fa-solid fa-code"></i>
+                            <h4>Engenharia de Software</h4>
+                            <p>Desenvolvimento de sistemas complexos e gestão de TI.</p>
+                        </a>
+
+                        <a href="https://tecnologiadainformacaopaudosferros.ufersa.edu.br/estrutura-curricular/" target="_blank" rel="noopener" class="course-card">
+                            <i class="fa-solid fa-microchip"></i>
+                            <h4>B.T.I</h4>
+                            <p>Bacharelado em Tecnologia da Informação - A porta de entrada para o mundo tech.</p>
+                        </a>
+
+                        <a href="https://engcomputacaopaudosferros.ufersa.edu.br/matriz-curricular-emenda/" target="_blank" rel="noopener" class="course-card">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            <h4>Eng. de Computação</h4>
+                            <p>Integração entre hardware e software de alto desempenho.</p>
+                        </a>
+
+                        <a href="https://sigaa.ufersa.edu.br/sigaa/public/curso/curriculo.jsf?lc=pt_BR&id=755514321" target="_blank" rel="noopener" class="course-card">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                            <h4>Arquitetura</h4>
+                            <p>Planejamento urbano e design com foco em sustentabilidade.</p>
+                        </a>
+
+                        <a href="https://engcivil.ufersa.edu.br/matriz-curricular-emenda/" target="_blank" rel="noopener" class="course-card">
+                            <i class="fa-solid fa-hard-hat"></i>
+                            <h4>Engenharia Civil</h4>
+                            <p>Construção civil e infraestrutura moderna.</p>
+                        </a>
+
+                        <a href="https://sigaa.ufersa.edu.br/sigaa/public/curso/curriculo.jsf?lc=pt_BR&id=115481" target="_blank" rel="noopener" class="course-card">
+                            <i class="fa-solid fa-leaf"></i>
+                            <h4>Eng. Ambiental</h4>
+                            <p>Gestão de recursos naturais e saneamento.</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="mapa" class="info-panel">
+                    <img src="../img/campuspdf.jpg" alt="Mapa do Campus">
+                    <p>Em desenvolvimento</p>
+                </div>
+                
+                <div id="wifi" class="info-panel">
+                    <div class="wifi-choice">
+                        <h3>Escolha uma rede para acessar o tutorial:</h3>
+
+                        <div class="bnts">
+                            <button class="sub-btn" data-sub="tutorial-eduroam">EDUROAM</button>
+                            <button class="sub-btn" data-sub="tutorial-ufersa">WI-FI UFERSA</button>
+                        </div>
+                    </div>
+
+                    <div id="tutorial-eduroam" class="sub-panel">
+                        <h4>Eduroam Tutorial</h4>
+                        <ol>
+                            <li>Instale o app "geteduroam".</li>
+                            <img src="../img/wifi/eduroam/n1.png" alt="">
+                            <li>Pesquise por "UFERSA".</li>
+                            <img src="../img/wifi/eduroam/n2.png" alt="">
+                            <li>Use seu login/senha do SIGAA.</li>
+                            <img src="../img/wifi/eduroam/n3.png" alt="">
+                        </ol>
+                    </div>
+
+                    <div id="tutorial-ufersa" class="sub-panel">
+                        <h4>Wi-Fi UFERSA Tutorial</h4>
+                        <ol>
+                            <li>Primeiro, você precisa resgatar sua senha em "wifi.ufersa.edu.br".</li>
+                            <li>Clique em “Esqueceu a senha?”.</li>
+                            <img src="../img/wifi/wifiufersa/n1.png" alt="">
+                            <li>Preencha os campos necessários com seu login (com letras minúsculas) e e-mail cadastrados no SIGAA, em seguida, preencha a imagem de segurança e clique em “Enviar”.</li>
+                            <img src="../img/wifi/wifiufersa/n2.png" alt="">
+                            <li>Você receberá um e-mail com a senha provisória da rede. Caso não encontre o e-mail, verifique as pastas “lixo eletrônico” do seu provedor de e-mail (nos e-mails do Hotmail, geralmente a mensagem cai na pasta de “lixo eletrônico”).</li>
+                            <li>Acesse novamente o site e altere a senha ao entrar, pois a senha provisória tem validade de 6 dias. Faça login com a senha provisória, depois clique em “alterar senha”, digite uma nova senha e clique em “Trocar senha”.</li>
+                            <li>Configure seu aparelho celular para conectar-se a rede. Acesse as “Configurações do Wi-Fi” no seu aparelho e selecione a rede “WifiUFERSA”.</li>
+                            <img src="../img/wifi/wifiufersa/n3.png" alt="">
+                            <li>Defina as seguintes configurações: “Método EAP: PEAP”, “Autenticação de fase 2: Nenhum”, “Certificado de CA: Não especificado”.  Em alguns casos de dispositivos android 7.0 ou superior, é necessário configurar o campo “Certificado de CA” como “não validar”.</li>
+                            <img src="../img/wifi/wifiufersa/n4.png" alt="">
+                            <li>Na área de “Identidade”, preencha com o seu login do SIGAA, o campo “Identidade Anônima” não é necessário preencher, e no campo “Senha” insira a senha que você definiu anteriormente.</li>
+                            <img src="../img/wifi/wifiufersa/n5.png" alt="">
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="contatos" class="info-panel">
+                    <h3>Coordenações de Curso</h3>
+                    <p style="margin-bottom: 20px; font-size: 0.9rem; color: var(--text-dim);">Clique no e-mail para abrir seu aplicativo de mensagens.</p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <i class="fa-solid fa-envelope"></i>
+                            <h4>Eng. de Software</h4>
+                            <a href="mailto:cces.pdf@ufersa.edu.br">cces.pdf@ufersa.edu.br</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <i class="fa-solid fa-envelope"></i>
+                            <h4>B.T.I</h4>
+                            <a href="mailto:bti@ufersa.edu.br">bti@ufersa.edu.br</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <i class="fa-solid fa-envelope"></i>
+                            <h4>Eng. de Computação</h4>
+                            <a href="mailto:engcomputacao@ufersa.edu.br">engcomputacao@ufersa.edu.br</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <i class="fa-solid fa-envelope"></i>
+                            <h4>Arquitetura</h4>
+                            <a href="mailto:arquiteturaeurbanismo.pdf@ufersa.edu.br">arquiteturaeurbanismo.pdf@ufersa.edu.br</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <i class="fa-solid fa-envelope"></i>
+                            <h4>Engenharia Civil</h4>
+                            <a href="mailto:engcivil.pdf@ufersa.edu.br">engcivil.pdf@ufersa.edu.br</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <i class="fa-solid fa-envelope"></i>
+                            <h4>Eng. Ambiental</h4>
+                            <a href="mailto:engambientalesanitaria.pdf@ufersa.edu.br">engambientalesanitaria.pdf@ufersa.edu.br</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p>&copy; 2026 UFERSA - Campus Pau dos Ferros</p>
+                <p>Universidade Federal Rural do Semi-Árido</p>
+            </div>
+
+            <div class="quick-links">
+                <a href="https://ufersa.edu.br/" target="_blank" rel="noopener">Portal UFERSA</a>
+                <a href="https://sigaa.ufersa.edu.br/" target="_blank" rel="noopener">SIGAA</a>
+                <a href="https://bibliotecas.ufersa.edu.br/" target="_blank" rel="noopener">Biblioteca</a>
+            </div>
+
+            <p class="developer">Developed by <span>Antonio Erick</span>.</p>
+
+            <ul class="social-links">
+                <li><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+                <li><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    
+            const infoButtons = document.querySelectorAll('.info-btn');
+            const infoPanels = document.querySelectorAll('.info-panel');
+
+            infoButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const target = button.getAttribute('data-target');
+
+                    // Resetar estados
+                    infoButtons.forEach(btn => btn.classList.remove('active'));
+                    infoPanels.forEach(panel => {
+                        panel.classList.remove('active');
+                        panel.style.display = 'none'; 
+                    });
+
+                    // Ativar atual
+                    button.classList.add('active');
+                    const activePanel = document.getElementById(target);
+                    activePanel.classList.add('active');
+                    activePanel.style.display = 'block';
+
+                    // Animação de entrada
+                    anime({
+                        targets: activePanel,
+                        opacity: [0, 1],
+                        translateY: [20, 0],
+                        duration: 600,
+                        easing: 'easeOutQuart'
+                    });
+                });
+            });
+
+            // --- LÓGICA DAS SUB-ABAS (WIFI) ---
+            const subButtons = document.querySelectorAll('.sub-btn');
+            const subPanels = document.querySelectorAll('.sub-panel');
+
+            subButtons.forEach(subBtn => {
+                subBtn.addEventListener('click', () => {
+                    const subTarget = subBtn.getAttribute('data-sub');
+
+                    // Esconde sub-painéis ativos
+                    subPanels.forEach(sub => {
+                        sub.classList.remove('active');
+                        sub.style.display = 'none';
+                    });
+
+                    // Mostra o sub-painel escolhido
+                    const activeSub = document.getElementById(subTarget);
+                    activeSub.classList.add('active');
+                    activeSub.style.display = 'block';
+
+                    // Animação suave para o tutorial
+                    anime({
+                        targets: activeSub,
+                        opacity: [0, 1],
+                        translateX: [30, 0],
+                        duration: 500,
+                        easing: 'easeOutElastic(1, .8)'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

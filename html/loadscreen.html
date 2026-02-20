@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UFERSA Orienta</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .loader-wrapper {
+            text-align: center;
+            width: clamp(300px, 90%, 600px);
+        }
+
+        .ml15 {
+            font-weight: 700;
+            font-size: clamp(1.5rem, 4vw, 4rem);
+            color: #00f5ff; 
+            text-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+            margin-bottom: clamp(20px, 5vw, 40px);
+            letter-spacing: clamp(1px, 0.5vw, 2px);
+        }
+
+        .ml15 .word {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .ml15 .letter {
+            display: inline-block;
+            line-height: 1em;
+            transform-origin: center center;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: clamp(3px, 1vw, 5px); 
+            background-color: #1a1a1a;
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #00f5ff;
+            box-shadow: 0 0 15px #00f5ff, 0 0 30px #00f5ff;
+            border-radius: 2px;
+        }
+
+        .status-text {
+            margin-top: clamp(10px, 3vw, 20px);
+            color: #666;
+            font-size: clamp(0.7rem, 2.5vw, 1rem);
+            letter-spacing: 2px;
+            animation: blink 1s infinite alternate;
+        }
+
+        @keyframes blink {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-wrapper">
+        <h1 class="ml15">UFERSA ORIENTA</h1>
+        
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+        
+        <p class="status-text">CARREGANDO...</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const textWrapper = document.querySelector('.ml15');
+            textWrapper.innerHTML = textWrapper.textContent.replace(/\S/g, "<span class='letter'>$&</span>");
+
+            anime.timeline({loop: true})
+                .add({
+                    targets: '.ml15 .letter',
+                    translateY: [
+                        { value: -30, duration: 600, easing: 'easeOutExpo' }, // Pula
+                        { value: 0, duration: 800, easing: 'easeOutBounce', delay: 100 } // Cai
+                    ],
+                    rotate: {
+                        value: [-360, 0], // Gira
+                        duration: 1400,
+                        easing: 'easeInOutCirc'
+                    },
+                    color: [
+                        { value: '#ffffff', duration: 100 }, // Pisca branco no topo
+                        { value: '#00f5ff', duration: 800 }  // Volta pro azul
+                    ],
+                    delay: anime.stagger(50) // Efeito cascata
+                }).add({
+                    // Pausa pequena antes de repetir
+                    duration: 800
+                });
+
+            // 3. Animação da Barra de Carregamento (Única vez)
+            anime({
+                targets: '.progress-bar',
+                width: '100%', 
+                duration: 2000, 
+                easing: 'easeInOutQuad', 
+                complete: function() {
+                    // Muda texto para "Concluído" (Visual)
+                    document.querySelector('.status-text').innerText = "CONCLUÍDO";
+                    document.querySelector('.status-text').style.color = "#00f5ff";
+                    document.querySelector('.progress-bar').style.boxShadow = '0 0 20px #00f5ff';
+
+                    // --- A MÁGICA ACONTECE AQUI ---
+                    // 1. Acessa o elemento iframe lá no index.html
+                    const frame = window.parent.document.getElementById('loader-frame');
+                    
+                    if (frame) {
+                        // 2. Faz o iframe ficar transparente (Fade Out)
+                        frame.style.opacity = '0';
+                        
+                        // 3. Espera 1 segundo (tempo do fade) e remove o iframe do HTML
+                        setTimeout(() => {
+                            frame.remove();
+                        }, 1000);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
